@@ -1,0 +1,59 @@
+extends CharacterBody2D
+@onready var anim = $AnimatedSprite2D
+
+const GRAVITY = 1000
+const SPEED = 100
+
+enum State {
+	Falling,
+	Idle,
+	Run
+}
+var current_state
+
+func _ready():
+	current_state = State.Idle
+	
+func _process(delta):
+	pass
+	
+func _physics_process(delta: float) -> void:
+	player_falling(delta)
+	player_idle(delta)
+	player_run(delta)
+	
+	animation_state()
+	move_and_slide()
+	
+func player_falling(delta: float) -> void:
+	# CHECK IF PLAYER'S ON THE FLOOR
+	if !is_on_floor():
+		velocity.y += GRAVITY * delta
+		current_state = State.Falling
+
+func player_idle(delta):
+	if is_on_floor():
+		current_state = State.Idle
+		
+func player_run(delta):
+	var direction = Input.get_axis("move_left", "move_right")
+	
+	if direction:
+		velocity.x = direction * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		
+	if direction != 0:
+		current_state = State.Run
+		anim.flip_h = false if direction > 0 else true
+	else:
+		current_state = State.Idle
+		
+func animation_state():
+	match current_state:
+		State.Idle:
+			anim.play('idle')
+		State.Falling:
+			anim.play('falling')
+		State.Run:
+			anim.play("run")
