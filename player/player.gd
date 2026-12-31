@@ -7,7 +7,8 @@ const SPEED = 100
 enum State {
 	Falling,
 	Idle,
-	Run
+	Run,
+	Jump
 }
 var current_state
 
