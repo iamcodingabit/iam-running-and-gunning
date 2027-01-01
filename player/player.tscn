@@ -71,6 +71,14 @@ region = Rect2(90, 90, 45, 45)
 atlas = ExtResource("1_oul6g")
 region = Rect2(135, 90, 45, 45)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_rptt4"]
+atlas = ExtResource("1_oul6g")
+region = Rect2(45, 225, 45, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r7pn3"]
+atlas = ExtResource("1_oul6g")
+region = Rect2(0, 225, 45, 45)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_c35mf"]
 atlas = ExtResource("1_oul6g")
 region = Rect2(45, 0, 45, 45)
@@ -192,6 +200,17 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_rptt4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r7pn3")
+}],
+"loop": 1,
+"name": &"shoot_jump",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_c35mf")
 }, {
 "duration": 1.0,
@@ -232,8 +251,9 @@ script = ExtResource("1_rkbax")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=149041429]
 sprite_frames = SubResource("SpriteFrames_32hag")
-animation = &"falling"
+animation = &"shoot_jump"
 autoplay = "idle"
+frame_progress = 0.6538961
 offset = Vector2(0, -22.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=588154663]
