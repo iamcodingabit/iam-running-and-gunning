@@ -118,7 +118,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_32hag")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"falling",
 "speed": 5.0
 }, {
@@ -144,6 +144,11 @@ animations = [{
 "loop": 1,
 "name": &"idle",
 "speed": 6.0
+}, {
+"frames": [],
+"loop": 2,
+"name": &"jump",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -227,9 +232,8 @@ script = ExtResource("1_rkbax")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=149041429]
 sprite_frames = SubResource("SpriteFrames_32hag")
-animation = &"shoot"
+animation = &"falling"
 autoplay = "idle"
-frame_progress = 0.8421648
 offset = Vector2(0, -22.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=588154663]

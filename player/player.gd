@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 const GRAVITY = 1000
 const SPEED = 100
+const JUMP = -300
+const JUMP_HORIZONTAL = 100
 
 enum State {
 	Falling,
@@ -25,7 +27,9 @@ func _physics_process(delta: float) -> void:
 	player_falling(delta)
 	player_idle(delta)
 	player_run(delta)
+	player_jump(delta)
 	player_shoot(delta)
+	
 	
 	animation_state()
 	move_and_slide()
@@ -34,13 +38,16 @@ func player_falling(delta: float) -> void:
 	# CHECK IF PLAYER'S ON THE FLOOR
 	if !is_on_floor():
 		velocity.y += GRAVITY * delta
-		current_state = State.Falling
+		current_state = State.Jump
 
 func player_idle(delta):
 	if is_on_floor():
 		current_state = State.Idle
 		
 func player_run(delta):
+	if !is_on_floor():
+		return
+	
 	var direction = Input.get_axis("move_left", "move_right")
 	
 	if direction:
@@ -54,12 +61,21 @@ func player_run(delta):
 	else:
 		current_state = State.Idle
 		
+func player_jump(delta):
+	if is_on_floor():
+		if Input.is_action_just_pressed("jump"):
+			velocity.y = JUMP
+			current_state = State.Jump
+	if !is_on_floor() and current_state == State.Jump:
+		var direction = Input.get_axis("move_left", "move_right")
+		velocity.x += direction * JUMP_HORIZONTAL * delta
+		
+		
 func player_shoot(delta):
 	if Input.is_action_pressed("shoot"):
 		shoot_state = true
 	else:
 		shoot_state = false
-		
 		
 func animation_state():
 	match current_state:
@@ -75,3 +91,5 @@ func animation_state():
 				anim.play("shoot_run")
 			else:
 				anim.play("run")
+		State.Jump:
+			anim.play("falling")
