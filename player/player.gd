@@ -10,10 +10,13 @@ enum State {
 	Run,
 	Jump
 }
+
 var current_state
+var shoot_state
 
 func _ready():
 	current_state = State.Idle
+	shoot_state = false
 	
 func _process(delta):
 	pass
@@ -22,6 +25,7 @@ func _physics_process(delta: float) -> void:
 	player_falling(delta)
 	player_idle(delta)
 	player_run(delta)
+	player_shoot(delta)
 	
 	animation_state()
 	move_and_slide()
@@ -50,11 +54,24 @@ func player_run(delta):
 	else:
 		current_state = State.Idle
 		
+func player_shoot(delta):
+	if Input.is_action_pressed("shoot"):
+		shoot_state = true
+	else:
+		shoot_state = false
+		
+		
 func animation_state():
 	match current_state:
 		State.Idle:
-			anim.play('idle')
+			if shoot_state == true:
+				anim.play("shoot")
+			else:
+				anim.play("idle")
 		State.Falling:
 			anim.play('falling')
 		State.Run:
-			anim.play("run")
+			if shoot_state == true:
+				anim.play("shoot_run")
+			else:
+				anim.play("run")
