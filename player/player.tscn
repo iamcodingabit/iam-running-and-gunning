@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cgymflcdaeuvu"]
 
 [ext_resource type="Texture2D" uid="uid://bww1cg2ek1w2e" path="res://player/player.png" id="1_oul6g"]
-[ext_resource type="Script" uid="uid://bl117fljniqrm" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="Script" uid="uid://dvk2p3yg1lae1" path="res://components/movement_component.gd" id="2_rkbax"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_32hag"]
 atlas = ExtResource("1_oul6g")
@@ -247,7 +247,6 @@ radius = 8.0
 
 [node name="Player" type="CharacterBody2D" unique_id=2092901641]
 collision_layer = 2
-script = ExtResource("1_rkbax")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=149041429]
 sprite_frames = SubResource("SpriteFrames_32hag")
@@ -259,3 +258,9 @@ offset = Vector2(0, -22.5)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=588154663]
 position = Vector2(0, -15)
 shape = SubResource("CapsuleShape2D_kqu6x")
+
+[node name="MovementComponent" type="Node" parent="." unique_id=683001781 node_paths=PackedStringArray("target", "anim")]
+script = ExtResource("2_rkbax")
+target = NodePath("..")
+anim = NodePath("../AnimatedSprite2D")
+metadata/_custom_type_script = "uid://dvk2p3yg1lae1"

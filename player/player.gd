@@ -34,8 +34,6 @@ func _physics_process(delta: float) -> void:
 	animation_state()
 	move_and_slide()
 	
-	print(shoot_state)
-	
 func player_falling(delta: float) -> void:
 	# CHECK IF PLAYER'S ON THE FLOOR
 	if !is_on_floor():

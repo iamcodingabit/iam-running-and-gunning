@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://2emryclnt8kb"]
+
+[ext_resource type="Script" uid="uid://b8qaqjlk1745l" path="res://components/print_silly_component.gd" id="1_w8dfp"]
+
+[node name="PrintSillyComponent" type="Node" unique_id=43019473]
+script = ExtResource("1_w8dfp")
